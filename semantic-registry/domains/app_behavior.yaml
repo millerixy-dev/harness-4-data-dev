@@ -1,0 +1,7 @@
+domain: app_behavior
+name: App Behavior Logs
+owners:
+  - data-engineering
+common_partition:
+  field: dt
+  format: yyyyMMdd

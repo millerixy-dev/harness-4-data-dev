@@ -1,0 +1,24 @@
+table: dwd_app_event_di
+layer: dwd
+storage: hive
+grain: one row per cleaned app event
+partition:
+  field: dt
+  format: yyyyMMdd
+fields:
+  user_id:
+    meaning: app user id after cleaning
+    nullable: true
+  device_id:
+    meaning: app device id
+    nullable: true
+  event_name:
+    meaning: normalized app behavior event name
+  event_time:
+    meaning: client-side event timestamp
+  dt:
+    meaning: business partition date
+common_filters:
+  - dt = '${bizdate}'
+warnings:
+  - use COUNT(DISTINCT user_id) for logged-in user metrics

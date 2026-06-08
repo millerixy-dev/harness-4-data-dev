@@ -1,0 +1,9 @@
+metric: dau
+name: Daily Active Users
+expression: COUNT(DISTINCT user_id)
+grain: dt
+source_table: dwd_app_event_di
+filters:
+  - user_id IS NOT NULL
+warnings:
+  - dau counts logged-in users only unless device_id fallback is explicitly requested

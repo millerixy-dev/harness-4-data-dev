@@ -1,0 +1,13 @@
+question: Generate daily active users from cleaned app events
+source_tables:
+  - dwd_app_event_di
+metrics:
+  - dau
+sql: |
+  SELECT
+      dt,
+      COUNT(DISTINCT user_id) AS dau
+  FROM dwd_app_event_di
+  WHERE dt = '${bizdate}'
+    AND user_id IS NOT NULL
+  GROUP BY dt;

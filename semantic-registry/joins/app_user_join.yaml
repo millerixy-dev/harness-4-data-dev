@@ -1,0 +1,7 @@
+join: app_user_join
+left_table: dwd_app_event_di
+right_table: dim_user_df
+keys:
+  - user_id
+warnings:
+  - user_id can be null in anonymous app events

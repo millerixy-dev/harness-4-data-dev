@@ -1,0 +1,27 @@
+table: ods_app_event_log
+layer: ods
+storage: hive
+grain: one row per raw app event
+partition:
+  field: dt
+  format: yyyyMMdd
+fields:
+  user_id:
+    meaning: app user id
+    nullable: true
+  device_id:
+    meaning: app device id
+    nullable: true
+  event_name:
+    meaning: app behavior event name
+  event_time:
+    meaning: client-side event timestamp
+  server_time:
+    meaning: server-side ingestion timestamp
+  dt:
+    meaning: Hive ingestion partition date
+common_filters:
+  - dt = '${bizdate}'
+warnings:
+  - dt is ingestion date and may differ from event_time date
+  - user_id can be null before login

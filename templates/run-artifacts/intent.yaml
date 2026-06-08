@@ -1,0 +1,11 @@
+request: ""
+domain: ""
+task_type: ""
+source_tables: []
+target_table: ""
+metrics: []
+dimensions: []
+filters: []
+time_semantics:
+  bizdate: "${bizdate}"
+ambiguities: []

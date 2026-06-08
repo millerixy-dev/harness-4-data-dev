@@ -1,0 +1,9 @@
+task_name: ""
+owner: "TODO"
+bizdate_param: "${bizdate}"
+upstream_dependencies: []
+retry_policy:
+  retries: 1
+  interval_minutes: 5
+sql_entrypoint: ""
+publish: false
