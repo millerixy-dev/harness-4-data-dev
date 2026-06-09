@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zeppelin SparkSQL"
+  short_description: "Create Zeppelin notebook and run SparkSQL via API."
+  default_prompt: "Use this skill to create a notebook and execute SparkSQL on Zeppelin."
