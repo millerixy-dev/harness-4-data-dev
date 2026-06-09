@@ -91,16 +91,10 @@ The MVP does not automatically publish schedules or execute production writes.
 
 ## Quick Start
 
-Install test dependencies if needed:
-
-```bash
-python3 -m pip install pytest pyyaml
-```
-
 Run the test suite:
 
 ```bash
-python3 -m pytest
+uv run pytest
 ```
 
 Expected current result:
@@ -161,6 +155,35 @@ grain: dt
 source_table: dwd_app_event_di
 ```
 
+## Hive Metastore Table Cards
+
+Generate a table card from Hive Metastore metadata:
+
+```bash
+export HIVE_HOST=hive-server-host
+export HIVE_PORT=10000
+export HIVE_USER=data_dev
+export HIVE_PASSWORD=your-password
+export HIVE_AUTH=LDAP
+```
+
+Or set these in a `.env` file (ignored by git, loaded automatically):
+
+```bash
+HIVE_HOST=hive-server-host
+HIVE_PORT=10000
+HIVE_USER=data_dev
+HIVE_PASSWORD=your-password
+HIVE_AUTH=LDAP
+```
+uv run python -m tools.hive_metastore_table_card \
+  --database app \
+  --table dwd_app_event_di \
+  --output semantic-registry/tables/dwd_app_event_di.yaml
+```
+
+For local testing, pass `--metadata-fixture` with a JSON metadata fixture instead of connecting to Metastore.
+
 ## Development Status
 
-This repository is an MVP scaffold. The Zeppelin integration currently uses a safe local stub, and DolphinScheduler output is a local draft artifact only.
+This repository is an MVP scaffold. The Zeppelin integration currently uses a safe local stub, DolphinScheduler output is a local draft artifact only, and the table-card adapter uses PyHive metadata queries through HiveServer2.
