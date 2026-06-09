@@ -1,7 +1,11 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.venv/
 .DS_Store
 .claude/
+.env
+semantic-registry/
+!semantic-registry/.gitkeep
 runs/*
 !runs/.gitkeep
